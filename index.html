@@ -575,11 +575,11 @@
       {n:"PFD延長",u:"m",g:"hai"},{n:"スリムダクト延長",u:"m",g:"hai"},{n:"屋根線延長（DC）1系統ごと",u:"m",g:"hai"},
       {n:"CV5.5 延長",u:"m",g:"hai"},{n:"CV8 延長",u:"m",g:"hai"},{n:"CV14",u:"m",g:"hai"},{n:"MDモール（通常利用分）",u:"式",g:"hai"},
       {n:"MCB・ELB設置 50Aまで",u:"個",g:"kik"},{n:"MCB・ELB設置 75Aまで",u:"個",g:"kik"},
-      {n:"フリーボックスW",u:"個",g:"kik"},{n:"点検口設置",u:"式",g:"kik"},{n:"PCS撤去・処分",u:"台",g:"tek"},{n:"分電盤撤去",u:"式",g:"tek"},{n:"蓄電池撤去・処分",u:"式",g:"tek"},{n:"嵩上げ工事(砂利)",u:"式",g:"jin"},{n:"蓄電池嵩上げ工事(土間打ち)",u:"式",g:"jin"},{n:"メクラ処理",u:"式",g:"jin"},{n:"遠方交通費(50～80km)",u:"台",g:"oth"},{n:"以降30km毎",u:"台",g:"oth"}
+      {n:"フリーボックスW",u:"個",g:"kik"},{n:"点検口設置",u:"式",g:"kik"},{n:"PCS撤去（1台当たり）※処分費含み",u:"台",g:"tek"},{n:"分電盤撤去（細かい処分品含み）※処分費含み",u:"式",g:"tek"},{n:"蓄電池撤去（1台当たり）※処分費含み",u:"式",g:"tek"},{n:"嵩上げ工事(砂利)",u:"式",g:"jin"},{n:"蓄電池嵩上げ工事(土間打ち(1台当たり))",u:"式",g:"jin"},{n:"メクラ処理(範囲に上限あり)",u:"式",g:"jin"},{n:"遠方交通費(1台)※50km～80km",u:"台",g:"oth"},{n:"以降30km～毎",u:"台",g:"oth"}
     ],
     "ATEL":[
       {n:"瓦施工",u:"式",g:"jin"},{n:"3階足場無",u:"式",g:"jin"},{n:"急勾配（6.5寸以上）",u:"式",g:"jin"},
-      {n:"パネル超過（通常・21枚目以降）",u:"枚",g:"jin"},{n:"パネル超過（台形・ハーフ・21枚目以降）",u:"枚",g:"jin"},
+      {n:"パネル超過（通常・21枚目以降）",u:"枚",g:"jin"},{n:"パネル超過（台形・ハーフ・21枚目以降）",u:"枚",g:"jin",c:"安い方優先で計上"},
       {n:"パネル手上げ",u:"式",g:"jin"},{n:"パネル搬入困難",u:"式",g:"jin"},{n:"3面以降の追加面",u:"面",g:"jin"},
       {n:"重量蓄電池",u:"式",g:"jin"},{n:"蓄電池階段搬入",u:"式",g:"jin"},{n:"蓄電池搬入困難",u:"式",g:"jin"},
       {n:"2段ラック",u:"式",g:"jin"},{n:"エコベースセメント",u:"式",g:"jin"},
@@ -743,9 +743,14 @@
     FUTAI_GROUPS.forEach(gr=>{
       const sub=items.filter(it=>it.g===gr[0]);
       if(!sub.length) return;
-      html+='<optgroup label="【'+((FUTAI_GRP_OVR[val('company')]||{})[gr[0]]||gr[1])+'】">'+sub.map(it=>'<option value="'+it.n+'" data-u="'+it.u+'" data-g="'+gr[0]+'">'+it.n+'（'+it.u+'）</option>').join('')+'</optgroup>';
+      html+='<optgroup label="【'+((FUTAI_GRP_OVR[val('company')]||{})[gr[0]]||gr[1])+'】">'+sub.map(it=>'<option value="'+it.n+'" data-u="'+it.u+'" data-g="'+gr[0]+'"'+(it.c?' data-c="'+it.c+'"':'')+'>'+it.n+'（'+it.u+'）</option>').join('')+'</optgroup>';
     });
-    sel.innerHTML=html; sel.value=cur;
+    sel.innerHTML=html; sel.value=cur; showFutaiCond(sel);
+  }
+  function showFutaiCond(sel){
+    const row=sel.closest('.futai-row'); const el=row&&row.querySelector('.futai-cond'); if(!el) return;
+    const opt=sel.options[sel.selectedIndex]; const c=opt?(opt.getAttribute('data-c')||''):'';
+    el.textContent=c?('台帳の条件：'+c):''; el.classList.toggle('hidden',!c);
   }
   function refreshFutai(){
     const c=val('company'); const h=document.getElementById('futaiHint');
@@ -760,11 +765,11 @@
     const qty=document.createElement('input'); qty.type='number'; qty.className='futai-qty'; qty.placeholder='数量'; qty.style.cssText='width:72px;flex:none'; qty.inputMode='decimal';
     const uspan=document.createElement('span'); uspan.className='futai-unit'; uspan.style.cssText='font-size:13px;color:var(--sub);min-width:18px;font-weight:600';
     qwrap.appendChild(qty); qwrap.appendChild(uspan);
-    sel.onchange=()=>{ const opt=sel.options[sel.selectedIndex]; uspan.textContent=opt?(opt.getAttribute('data-u')||''):''; };
+    sel.onchange=()=>{ const opt=sel.options[sel.selectedIndex]; uspan.textContent=opt?(opt.getAttribute('data-u')||''):''; showFutaiCond(sel); };
     const del=document.createElement('button'); del.type='button'; del.className='delbtn'; del.textContent='✕'; del.onclick=()=>row.remove();
     inner.appendChild(sel); inner.appendChild(qwrap); inner.appendChild(del); row.appendChild(inner);
     const memo=document.createElement('textarea'); memo.className='futai-memo'; memo.placeholder='備考・採用理由（例：狭所作業、搬入困難）'; memo.rows=1; memo.style.cssText='width:100%;margin-top:4px;font-size:13px;resize:vertical;border-radius:4px;border:1px solid var(--line);padding:4px 6px;box-sizing:border-box;color:var(--ink);background:#fff;';
-    row.appendChild(memo);
+    const cond=document.createElement('div'); cond.className='futai-cond hint hidden'; row.appendChild(cond); row.appendChild(memo);
     document.getElementById('futaiList').appendChild(row);
   }
   function collectFutai(){
