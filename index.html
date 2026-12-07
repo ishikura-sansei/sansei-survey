@@ -41,7 +41,7 @@
   .f{margin:10px 0}
   .f label{display:block;font-size:12.5px;color:var(--sub);margin-bottom:5px;font-weight:600}
   .f .req{color:#dc2626;margin-left:4px}
-  input[type=text],input[type=date],input[type=number],textarea,select{
+  input[type=text],input[type=password],input[type=date],input[type=number],textarea,select{
     width:100%;padding:11px;border:1.5px solid var(--line);border-radius:11px;
     font-size:16px;background:#fff;color:var(--ink);transition:border-color .15s;text-align:left}
   input[type=date]{-webkit-appearance:none;appearance:none}
@@ -116,13 +116,56 @@
   .aftersend-btn{display:block;background:var(--accent);color:#fff;border-radius:11px;padding:14px;
     font-size:16px;font-weight:800;text-decoration:none}
   .aftersend-n{font-size:11.5px;color:var(--sub);margin-top:9px;line-height:1.6}
-  </style>
+  
+  /* ===== 2026-12-07 見た目をハブ（現場のメニュー）にそろえる。中身・送り方は変えない ===== */
+  :root{--bg:#F1F5F9;--ink:#0F172A;--sub:#64748B;--line:#E2E8F0;--accent:#EA730C;--accent-soft:#FFF1E5;--accent-deep:#C2410C;--radius:20px}
+  body{background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+  header{position:sticky;top:0;z-index:30;background:#0B1220;color:#fff;border:0;padding:12px 16px 0;box-shadow:0 6px 18px -10px rgba(15,23,42,.6);overflow:hidden}
+  header::before{content:'';position:absolute;inset:0;background:radial-gradient(60% 120% at 100% -20%,rgba(234,115,12,.55),transparent 60%),radial-gradient(50% 90% at -10% 130%,rgba(37,99,235,.3),transparent 60%);pointer-events:none}
+  header::after{content:'';position:absolute;inset:0;left:0;right:0;bottom:0;height:auto;background:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:16px 16px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%);pointer-events:none}
+  header>*{position:relative;z-index:1}
+  .hd{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .hd .lg{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#EA580C,#F59E0B);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px -6px rgba(234,115,12,.8)}
+  .hd .lg svg{width:22px;height:22px;color:#fff}
+  .hd .brand{display:block;font-size:11px;font-weight:700;letter-spacing:.18em;color:#FDBA74;text-align:left}
+  .hd .brand span{color:#FDBA74}
+  header h1{font-size:19px;font-weight:800;margin:1px 0 0;text-align:left;letter-spacing:.02em}
+  header .sub{display:none}
+  .hd .pill{margin-left:auto;font-size:11.5px;color:#E2E8F0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .jump{max-width:640px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:none;font-size:12.5px;font-weight:700;color:#CBD5E1;text-decoration:none;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 11px;display:flex;align-items:center;gap:6px}
+  .jump a b{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .jump a.on{background:#fff;color:#0F172A;border-color:#fff}
+  .jump a.on b{background:var(--accent)}
+  .wrap{padding:14px 14px 20px}
+  .sec{border:1px solid rgba(15,23,42,.06);border-radius:20px;padding:18px 16px;margin:12px 0;box-shadow:0 1px 2px rgba(15,23,42,.05);scroll-margin-top:128px;animation:up .4s ease both}
+  .sec h2{font-size:16.5px;gap:11px;margin-bottom:14px}
+  .sec h2 .n{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,#FFF4EA,#FFE2C7);color:var(--accent);font-size:15px}
+  .sec h2:not(:has(.n))::before{content:'';width:36px;height:36px;border-radius:11px;flex:none;background:linear-gradient(145deg,#EEF3FF,#D6E2FD)}
+  .grp::before{background:var(--accent)}
+  input[type=text],input[type=password],input[type=date],input[type=number],textarea,select{background:#F8FAFC;border:1.5px solid var(--line);border-radius:12px;padding:12px}
+  input:focus,textarea:focus,select:focus{background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(234,115,12,.15)}
+  .opts label{background:#fff;border:1.5px solid var(--line);padding:9px 14px;transition:background .15s,border-color .15s}
+  .opts label:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep);font-weight:700}
+  .reqchk{border-radius:12px}
+  .note{border-radius:14px}.alert{border-radius:14px}
+  .bar{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(15,23,42,.06);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+  .btn{border-radius:16px;background:linear-gradient(120deg,#EA580C,#F59E0B);box-shadow:0 10px 22px -10px rgba(234,115,12,.75)}
+  .btn.ghost{border-radius:16px;border-color:var(--line);color:var(--ink)}
+  .btn:active{transform:scale(.98)}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <header>
-  <div class="brand">SAN<span>SEI</span></div>
-  <h1>現地調査シート</h1>
-  <div class="sub">工事に必要な情報を記録します（金額は扱いません）</div>
+  <div class="hd">
+    <div class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6a1 1 0 0 1 1 1v1h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2V4a1 1 0 0 1 1-1z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div><div class="brand">SAN<span>SEI</span></div><h1>現地調査シート</h1><div class="sub">工事に必要な情報を記録します（金額は扱いません）</div></div>
+    <div class="pill">金額は扱いません</div>
+  </div>
+  <nav class="jump" id="jump"></nav>
 </header>
 
 <div class="wrap">
@@ -507,6 +550,8 @@
     <div class="f"><div class="opts">
       <label><input type="checkbox" id="salesContact">営業へ要連絡（重要）</label>
     </div></div>
+    <div class="grp" style="margin-top:16px">送信</div>
+    <div class="f" id="passBox"><label>合言葉（4桁の番号）<span style="font-weight:400">　会社から聞いた番号。1回入れると、この端末が覚えます</span></label><input type="password" id="sendPass" inputmode="numeric" maxlength="4" autocomplete="off"></div>
   </div>
 
   <div id="msg" class="msg"></div>
@@ -1034,6 +1079,14 @@
       showMsg("【試作】送信OK（案件キー："+d.caseKey+" / 写真"+d.photoCount+"枚）。本番では写真がDriveの保存先フォルダへ自動格納されます。", true);
       window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); return;
     }
+    // v10：合言葉（パス）。この端末が覚える。間違いと返ってきたら忘れて、入れ直してもらう
+    const pin=document.getElementById('sendPass'); const pass=(pin.value||'').trim()||localStorage.getItem('genchouPass')||'';
+    if(!pass){ showMsg("合言葉（4桁の番号）を入れてください。", false); pin.focus(); return; }
+    // v10：送り直しのときは同じ案件キーを使う（届いていたら二重に書かれない）
+    if(window._sendKey) d.caseKey=window._sendKey; else window._sendKey=d.caseKey;
+    if(!window._sendId){ const a=new Uint8Array(12); crypto.getRandomValues(a); window._sendId=Array.from(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join(''); }
+    d.sendId=window._sendId;   // v10：送信ID（届いたかの見分け。送り直しても同じ）
+    d.pass=pass;
     const btn=document.getElementById('submitBtn'); btn.disabled=true;
     // 写真を圧縮
     if(d.photos && d.photos.length > 0){
@@ -1045,12 +1098,24 @@
       }));
     }
     btn.textContent="送信中…";
-    fetch(GAS_URL, { method:"POST", mode:"no-cors",
+    // v10：返事（ok）を読んでから「送信しました」を出す（今までは返事を見ずに出していた）
+    fetch(GAS_URL, { method:"POST",
       headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(d) })
-      .then(function(){ showMsg("送信しました（案件キー："+d.caseKey+"）", true); btn.textContent="送信完了";
+      .then(function(res){ return res.json(); })
+      .then(function(r){
+        if(!r || !r.ok){
+          if(r && r.error==='pass'){ localStorage.removeItem('genchouPass'); pin.value=''; showMsg("合言葉（4桁の番号）が違います。会社に確かめて、入れ直してください。", false); }
+          else if(r && r.error==='locked'){ showMsg("合言葉の間違いが続いたため、しばらく受け付けを止めています。30分ほどしてから、もう一度「送信」を押してください（入力はそのままです）。", false); }
+          else if(r && r.error==='busy'){ showMsg("ほかの人の送信と重なりました。入力はそのままです。少し待って、もう一度「送信」を押してください。", false); }
+          else showMsg("送れませんでした（"+((r&&r.error)||'返事がありません')+"）。入力はそのままです。もう一度「送信」を押してください。", false);
+          btn.disabled=false; btn.textContent="送信"; return;
+        }
+        localStorage.setItem('genchouPass', pass); pin.value='';
+        window._sendKey=r.caseKey;   // ずらされたときも、以後は届いたキーで
+        showMsg((r.dup?"もう届いていました（前に送った内容のままです。あとから直した所があれば、事務に伝えてください）":"送信しました")+"（案件キー："+r.caseKey+"）", true); btn.textContent="送信完了";
         var dg=document.getElementById('afterSend');
         if(dg){ dg.style.display='block'; dg.scrollIntoView({behavior:'smooth',block:'center'}); } })
-      .catch(function(){ showMsg("送信に失敗しました。電波を確認してもう一度お試しください。", false);
+      .catch(function(){ showMsg("届いたか分かりません（電波など）。入力はそのままです。もう一度「送信」を押してください（届いていれば二重にはなりません）。", false);
         btn.disabled=false; btn.textContent="送信"; });
   }
 
@@ -1060,7 +1125,7 @@
       if(e.type==='checkbox'||e.type==='radio') e.checked=false; else e.value="";
     });
     ['cblOtherList','baseList','lanList','futaiList'].forEach(id=>{ document.getElementById(id).innerHTML=''; });
-    photos=[]; renderPhotos(); updateTotal(); updateDrivePath();
+    photos=[]; renderPhotos(); updateTotal(); updateDrivePath(); window._sendKey=null; window._sendId=null;   // v10：次の報告は新しい案件キー・送信ID
     document.querySelectorAll('.reqchk.on').forEach(x=>x.classList.remove('on'));
     ['reporterOther','surveyTypeOther','companyOther','keiyakuOther','existingOther','wifiIdDiv','wifiPassDiv','wifiNote','battBlock','v2hBlock','parkInformedBox','shakuchiArea','roofMaterialOther','layoutOkDiv','layoutMemo'].forEach(id=>show(id,false));
     document.getElementById('existingReminder').classList.add('hidden');
@@ -1074,6 +1139,7 @@
   fillSelect(document.getElementById('battMaker'), Object.keys(BATT), 'メーカー');
   fillSelect(document.getElementById('v2hMaker'), Object.keys(V2H), 'メーカー');
   renderPhotos(); updateDrivePath();
+  if(localStorage.getItem('genchouPass')) document.getElementById('sendPass').placeholder='この端末が覚えています（変わったときだけ入れる）';
 </script>
 
 <!-- ============ 2026-08-08 追加 v6.7：入力漏れチェック＋契約種別/容量の分割＋足場（なしは理由必須）（ここから） ============
@@ -1254,6 +1320,22 @@
 })();
 </script>
 <!-- ============ 2026-08-08 追加 v6.2（ここまで） ============ -->
+<script>
+(function(){
+  var nav=document.getElementById('jump'); if(!nav) return;
+  var secs=[].slice.call(document.querySelectorAll('.wrap .sec')).filter(function(s){return s.querySelector('h2 .n');});
+  secs.forEach(function(s,i){
+    var h=s.querySelector('h2'), n=h.querySelector('.n').textContent, t=h.textContent.replace(n,'').split('・')[0].replace(/（.*$/,'').trim();
+    s.id=s.id||('sec'+n); var a=document.createElement('a'); a.href='#'+s.id; a.innerHTML='<b>'+n+'</b>'+t;
+    a.addEventListener('click',function(e){e.preventDefault();s.scrollIntoView({behavior:'smooth',block:'start'});});
+    nav.appendChild(a);
+  });
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  function mark(){var top=nav.getBoundingClientRect().bottom+20,cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=top)cur=i;});
+    links.forEach(function(a,i){var on=i===cur;if(on!==a.classList.contains('on')){a.classList.toggle('on',on);if(on)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}});}
+  window.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
 </body>
 <!-- SANSEI 現地調査シート v7.3 (2026-08-29) 既設SBの有無・定格を追加／ケーブル欄をニチコン規格に総入れ替え（PCS-リモコン／PCS-分電盤／PCS-蓄電池／V2H-PCS／V2H-ポッド）／主幹ELB表記・蓄電池T5/T6分割／主幹容量・極数素子数・電気まわり必須4枚（撮れなかった場合は理由必須）・幹線サイズ拡張・totalDays送信修正 -->
 </html>
